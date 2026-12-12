@@ -1,0 +1,14 @@
+<%- include("layout-head") %>
+<article class="detail">
+  <h1><%= artifact.title %></h1>
+  <p class="meta">Origin: <%= artifact.origin %> · Era: <%= artifact.era %> · Acquired: <%= artifact.acquired %></p>
+  <p class="note"><%= artifact.note %></p>
+  <h2>Loan history</h2>
+  <ul>
+    <% loans.filter(function (l) { return l.artifactId === artifact.id; }).forEach(function (l) { %>
+      <li><%= l.borrower %> — due <%= l.due %> <%= l.returned ? "(returned)" : "(out)" %></li>
+    <% }) %>
+  </ul>
+  <p><a href="/admin">Back to admin</a> · <a href="/">Collection</a></p>
+</article>
+<%- include("layout-tail") %>

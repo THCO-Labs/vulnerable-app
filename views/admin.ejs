@@ -1,0 +1,42 @@
+<%- include("layout-head") %>
+<section>
+  <h1>Admin — Collection &amp; Loans</h1>
+  <p>Role check lives in the route, not here. An <em>intern</em> who visits
+     <code>/admin</code> sees this page too; only the delete button is
+     (cosmetically) hidden. The POST endpoint itself never checks.</p>
+  <table class="vuln">
+    <tr><th>#</th><th>Artifact</th><th>Origin</th><th></th></tr>
+    <% artifacts.forEach(function (a) { %>
+      <tr>
+        <td><%= a.id %></td>
+        <td><a href="/artifact/<%= a.id %>"><%= a.title %></a></td>
+        <td><%= a.origin %></td>
+        <td>
+          <form action="/artifact/<%= a.id %>/delete" method="post">
+            <button type="submit" <%= isAdmin ? "" : "disabled" %>>Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+
+  <h2>Users</h2>
+  <table class="vuln">
+    <tr><th>#</th><th>Username</th><th>Password</th><th>Role</th></tr>
+    <% users.forEach(function (u) { %>
+      <tr><td><%= u.id %></td><td><%= u.username %></td><td><code><%= u.password %></code></td><td><%= u.role %></td></tr>
+    <% }) %>
+  </table>
+
+  <h2>Audit log <small>(A09: this is all that gets recorded)</small></h2>
+  <% if (!auditLog.length) { %>
+    <p class="muted">Nothing recorded yet. Delete an artifact and watch.</p>
+  <% } else { %>
+    <ul class="audit">
+      <% auditLog.forEach(function (e) { %>
+        <li><code><%= e.at %></code> — <%= e.what %> <span class="muted">(by user <%= e.who %>)</span></li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+<%- include("layout-tail") %>

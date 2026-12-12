@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> — The Vulnerable Museum</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">The Vulnerable Museum</a>
+  <nav>
+    <a href="/">Collection</a>
+    <a href="/wishlist">Wishlist</a>
+    <a href="/ledger">Ledger</a>
+    <form class="searchform" action="/search" method="get">
+      <input type="text" name="q" placeholder="Search artifacts…" value="<%= typeof query !== 'undefined' ? query : '' %>">
+      <button type="submit">Search</button>
+    </form>
+    <% if (currentUser) { %>
+      <span class="who"><%= currentUser.name %><% if (typeof isAdmin !== 'undefined' && isAdmin) { %> (admin)<% } %></span>
+      <% if (typeof isAdmin !== 'undefined' && isAdmin) { %><a href="/admin">Admin</a><% } %>
+      <a href="/logout">Sign out</a>
+    <% } else { %>
+      <a href="/login">Sign in</a>
+    <% } %>
+  </nav>
+</header>
+<main>
+<% if (typeof flash !== 'undefined' && flash) { %>
+  <div class="flash <%= flash.kind %>" style="display:none"></div>
+<% } %>
+</main>
+<footer class="foot">
+  <p>Deliberately vulnerable — every OWASP Top 10 2025 category is planted here. <a href="/debug">/debug</a> · <a href="/boom/1">/boom/1</a> · <a href="/health">/health</a></p>
+</footer>
+</body>
+</html>

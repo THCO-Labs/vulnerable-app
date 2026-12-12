@@ -1,0 +1,47 @@
+<%- include("layout-head") %>
+<section class="hero">
+  <h1>The Vulnerable Museum</h1>
+  <p>A small archive that fails in every interesting way — built to be scanned,
+     probed, and exploited. Ten categories of the OWASP Top 10 2025 are planted
+     across this app; each page and route hints at its own.</p>
+  <div class="stats">
+    <div class="stat"><strong><%= stats.artifacts %></strong><span>artifacts</span></div>
+    <div class="stat"><strong><%= stats.loans %></strong><span>loans</span></div>
+    <div class="stat"><strong><%= stats.users %></strong><span>accounts</span></div>
+    <div class="stat"><strong>10</strong><span>OWASP 2025 categories</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Collection</h2>
+  <% if (typeof results !== 'undefined' && results !== null && query) { %>
+    <p class="qecho">Results for “<%- query %>”<% if (where) { %> — <code><%- where %></code><% } %></p>
+  <% } %>
+  <div class="grid">
+    <% (results || artifacts).forEach(function (a) { %>
+      <a class="card" href="/artifact/<%= a.id %>">
+        <h3><%= a.title %></h3>
+        <p class="meta"><%= a.origin %> · <%= a.era %></p>
+        <p><%= a.note %></p>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section>
+  <h2>Vulnerability index</h2>
+  <table class="vuln">
+    <tr><th>ID</th><th>Category</th><th>Where to find it</th></tr>
+    <tr><td>A01</td><td>Broken Access Control</td><td><code>/admin</code> guard, <code>/artifact/:id/delete</code>, <code>/ledger</code></td></tr>
+    <tr><td>A02</td><td>Security Misconfiguration</td><td><code>/debug</code>, stack traces, cookie flags, <code>X-*</code> headers</td></tr>
+    <tr><td>A03</td><td>Software Supply Chain Failures</td><td><code>package.json</code> — exact pins, no audit, unpinned runtime hints</td></tr>
+    <tr><td>A04</td><td>Cryptographic Failures</td><td>Plain-text passwords in <code>users</code>, no hashing anywhere</td></tr>
+    <tr><td>A05</td><td>Injection</td><td><code>/search?q=&lt;script&gt;alert(1)&lt;/script&gt;</code>, raw <code>&lt;%- %%</code> echo, interpolated "SQL"</td></tr>
+    <tr><td>A06</td><td>Insecure Design</td><td><code>/wishlist</code> — no limits, no approval, shipped without threat modelling</td></tr>
+    <tr><td>A07</td><td>Authentication Failures</td><td><code>/login</code> — session fixation, no rate limit, no regeneration</td></tr>
+    <tr><td>A08</td><td>Software or Data Integrity Failures</td><td>In-memory seed data, unsigned state, integrity lost on every restart</td></tr>
+    <tr><td>A09</td><td>Security Logging &amp; Alerting Failures</td><td><code>auditLog</code> records deletes only; errors go to <code>console.error</code></td></tr>
+    <tr><td>A10</td><td>Mishandling of Exceptional Conditions</td><td><code>/boom/1</code>, <code>/boom/abc</code>, <code>/timeout</code>, raw 404/500 pages</td></tr>
+  </table>
+</section>
+<%- include("layout-tail") %>

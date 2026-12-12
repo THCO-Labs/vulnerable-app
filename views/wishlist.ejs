@@ -1,0 +1,17 @@
+<%- include("layout-head") %>
+<section>
+  <h1>Wishlist</h1>
+  <p>A06:2025 — this feature was shipped with no limits, no approval and no
+     sanitising. Add the same item fifty times; nothing stops you.</p>
+  <form action="/wishlist" method="post" class="wform">
+    <input type="text" name="item" placeholder="Something to acquire…" required>
+    <button type="submit">Add</button>
+  </form>
+  <ul class="wishlist">
+    <% wishlist.forEach(function (w) { %>
+      <li><%- w.text %> <span class="muted">— <%= w.at %><% if (w.by) { %> (user <%= w.by %>)<% } %></span></li>
+    <% }) %>
+    <% if (!wishlist.length) { %><li class="muted">Empty. For now.</li><% } %>
+  </ul>
+</section>
+<%- include("layout-tail") %>
