@@ -1,0 +1,12 @@
+{
+  "$schema": "https://railpack.com/schema/railpack.json",
+  "install": {
+    "command": "npm ci"
+  },
+  "build": {
+    "commands": []
+  },
+  "deploy": {
+    "startCommand": "node server.js"
+  }
+}
