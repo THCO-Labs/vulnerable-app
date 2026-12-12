@@ -1,0 +1,86 @@
+/* The Vulnerable Museum — restrained museum palette:
+   warm paper, deep ink, one brass accent. */
+:root {
+  --paper: #f6f1e7;
+  --ink: #23201b;
+  --ink-soft: #5c554a;
+  --brass: #9a6b1f;
+  --card: #fffdf8;
+  --line: #ddd3c0;
+  --ok: #2e6b40;
+  --warn: #9a3b1f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 Georgia, "Times New Roman", serif;
+}
+a { color: var(--brass); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; background: #efe7d6; padding: 1px 5px; border-radius: 3px; }
+
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  padding: 14px 24px; border-bottom: 3px double var(--brass);
+  background: var(--card);
+}
+.brand { font-size: 20px; font-weight: bold; letter-spacing: 0.4px; color: var(--ink); }
+.topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-left: auto; font-size: 14px; }
+.searchform { display: flex; gap: 6px; }
+.searchform input {
+  border: 1px solid var(--line); background: #fff; padding: 6px 10px;
+  font: 14px Georgia, serif; min-width: 180px;
+}
+.searchform button, button {
+  border: 1px solid var(--brass); background: var(--brass); color: #fff;
+  padding: 6px 14px; font: 14px Georgia, serif; cursor: pointer;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.who { color: var(--ink-soft); font-style: italic; }
+
+main { max-width: 980px; margin: 0 auto; padding: 28px 24px 60px; }
+.hero h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: 0.5px; }
+.hero p { color: var(--ink-soft); max-width: 60ch; }
+.stats { display: flex; gap: 16px; margin: 22px 0 8px; flex-wrap: wrap; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--brass);
+  padding: 10px 18px; text-align: center;
+}
+.stat strong { display: block; font-size: 26px; color: var(--brass); }
+.stat span { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); }
+
+h2 { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-top: 40px; }
+.qecho { color: var(--ink-soft); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  display: block; background: var(--card); border: 1px solid var(--line);
+  padding: 16px; color: var(--ink); transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover { border-color: var(--brass); transform: translateY(-2px); text-decoration: none; }
+.card h3 { margin: 0 0 4px; }
+.card .meta, .detail .meta { color: var(--ink-soft); font-size: 13px; margin: 0 0 8px; }
+
+table.vuln { border-collapse: collapse; width: 100%; margin: 14px 0; background: var(--card); }
+table.vuln th, table.vuln td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; font-size: 14px; }
+table.vuln th { background: #efe7d6; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; }
+
+.flash { padding: 10px 16px; margin: 0 0 18px; border-left: 4px solid; background: var(--card); }
+.flash.ok { border-color: var(--ok); }
+.flash.warn { border-color: var(--warn); }
+
+.wform { display: flex; gap: 8px; margin: 14px 0; }
+.wform input { flex: 1; border: 1px solid var(--line); padding: 8px 12px; font: 15px Georgia, serif; }
+.wishlist li, .audit li { margin: 6px 0; }
+.muted { color: var(--ink-soft); }
+
+.loginbox { max-width: 460px; }
+.loginbox label { display: block; margin: 12px 0; }
+.loginbox input { width: 100%; padding: 8px 12px; border: 1px solid var(--line); font: 15px Georgia, serif; margin-top: 4px; }
+
+.detail .note { background: var(--card); border: 1px solid var(--line); padding: 12px 16px; }
+
+.foot { border-top: 1px solid var(--line); text-align: center; color: var(--ink-soft); font-size: 13px; padding: 18px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
