@@ -14,19 +14,19 @@
     <a href="/wishlist">Wishlist</a>
     <a href="/ledger">Ledger</a>
     <form class="searchform" action="/search" method="get">
-      <input type="text" name="q" placeholder="Search artifacts․" value="<%= typeof query !== 'undefined' ? query : '' %>">
+      <input type="text" name="q" placeholder="Search artifacts…" value="<%= typeof query !== 'undefined' ? query : '' %>">
       <button type="submit">Search</button>
     </form>
     <% if (currentUser) { %>
-      <span class="who"><%= currentUser.name %>%<% if (typeof isAdmin !== 'undefined' && isAdmin) {%> (admin)<% e %>%</ span>
-      <%% if (typeof isAdmin !== 'undefined' && isAdmin) { %><a href="/admin">Admin</a><%% e %>
+      <span class="who"><%= currentUser.name %><% if (typeof isAdmin !== 'undefined' && isAdmin) { %> (admin)<% } %></span>
+      <% if (typeof isAdmin !== 'undefined' && isAdmin) { %><a href="/admin">Admin</a><% } %>
       <a href="/logout">Sign out</a>
     <% } else { %>
       <a href="/login">Sign in</a>
-    <% p%>
-  </nav>�header>
+    <% } %>
+  </nav>
+</header>
 <main>
 <% if (typeof flash !== 'undefined' && flash) { %>
   <div class="flash <%= flash.kind %>"><%= flash.text %></div>
-<% p%>
- 
+<% } %>
