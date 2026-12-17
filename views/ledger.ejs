@@ -1,4 +1,4 @@
 <%- include("layout-head") %>
-<section class="page-head"><p class="eyebrow">Registrar records</p><h1>Loan Ledger</h1><p>Public by forgotten design — the guard was only ever in the admin route.</p></section>
+<section class="page-head"><p class="eyebrow">Registrar’s office</p><h1>Loan Ledger</h1><p>Objects the museum lends out and takes in, with condition reports on departure and return.</p></section>
 <table class="vuln"><tr><th>#</th><th>Artifact</th><th>Borrower</th><th>Due</th><th>Status</th><th>Condition</th></tr><% loans.forEach(function (l) { const a = artifacts.find(function (x) { return x.id === l.artifactId; }); %><tr><td><%= l.id %></td><td><%= a ? a.title : "(deleted)" %></td><td><%= l.borrower %></td><td><%= l.due %></td><td><%= l.returned ? "Returned" : "Out" %></td><td><%= l.conditionOut %></td></tr><% }) %></table>
 <%- include("layout-tail") %>

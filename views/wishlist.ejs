@@ -1,5 +1,5 @@
 <%- include("layout-head") %>
-<section class="page-head"><p class="eyebrow">A06 insecure design</p><h1>Wishlist</h1><p>Shipped with no limits, no approval and no sanitising. Add the same item repeatedly; nothing stops you.</p></section>
-<form action="/wishlist" method="post" class="wform"><input type="text" name="item" placeholder="Something to acquire…" required><button type="submit">Add</button></form>
-<ul class="wishlist"><% wishlist.forEach(function (w) { %><li><%- w.text %> <span class="muted">— <%= w.at %><% if (w.by) { %> (user <%= w.by %>)<% } %></span></li><% }) %><% if (!wishlist.length) { %><li class="muted">Empty. For now.</li><% } %></ul>
+<section class="page-head"><p class="eyebrow">Acquisitions</p><h1>Wishlist</h1><p>Objects the museum should acquire next &mdash; posted by curators, staff and visitors alike.</p></section>
+<form action="/wishlist" method="post" class="wform"><input type="text" name="item" placeholder="Suggest an object for the collection…" required><button type="submit">Add</button></form>
+<ul class="wishlist"><% wishlist.forEach(function (w) { %><li><%- w.text %> <span class="muted">— <%= w.at %><% if (w.by) { %> (user <%= w.by %>)<% } %></span></li><% }) %><% if (!wishlist.length) { %><li class="muted">Nothing posted yet &mdash; be the first.</li><% } %></ul>
 <%- include("layout-tail") %>
