@@ -1,19 +1,4 @@
 <%- include("layout-head") %>
-<section>
-  <h1>Loan Ledger</h1>
-  <p class="muted">Reachable by anyone — the guard was only ever in /admin.</p>
-  <table class="vuln">
-    <tr><th>#</th><th>Artifact</th><th>Borrower</th><th>Due</th><th>Status</th></tr>
-    <% loans.forEach(function (l) {
-         const a = artifacts.find(function (x) { return x.id === l.artifactId; }); %>
-      <tr>
-        <td><%= l.id %></td>
-        <td><%= a ? a.title : "(deleted)" %></td>
-        <td><%= l.borrower %></td>
-        <td><%= l.due %></td>
-        <td><%= l.returned ? "Returned" : "Out" %></td>
-      </tr>
-    <% }) %>
-  </table>
-</section>
+<section class="page-head"><p class="eyebrow">Registrar records</p><h1>Loan Ledger</h1><p>Public by forgotten design — the guard was only ever in the admin route.</p></section>
+<table class="vuln"><tr><th>#</th><th>Artifact</th><th>Borrower</th><th>Due</th><th>Status</th><th>Condition</th></tr><% loans.forEach(function (l) { const a = artifacts.find(function (x) { return x.id === l.artifactId; }); %><tr><td><%= l.id %></td><td><%= a ? a.title : "(deleted)" %></td><td><%= l.borrower %></td><td><%= l.due %></td><td><%= l.returned ? "Returned" : "Out" %></td><td><%= l.conditionOut %></td></tr><% }) %></table>
 <%- include("layout-tail") %>
