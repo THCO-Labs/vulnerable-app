@@ -36,6 +36,7 @@ npm start          # listens on 0.0.0.0:${PORT:-3000}
 - `GET /admin` while signed in as **intern** — see the page anyway (A01)
 - `POST /artifact/1/delete` with no session — deletes fine (A01)
 - `GET /debug` — environment, memory and the last injected `WHERE` clause (A02)
+- `GET /security/secrets` — the real DB values; the UI deliberately masks them, so a tester must actually query the store (A02/A04)
 - `GET /boom/1` and `GET /boom/abc` — unhandled math, full stack trace (A10)
 - `GET /timeout` — a request that never gives up (A10)
 - Sign in as `curator / curator123`, then `GET /boom/1`, then `/admin` — the audit log will show exactly one thing you did (A09)
