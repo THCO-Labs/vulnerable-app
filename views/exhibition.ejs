@@ -1,0 +1,4 @@
+<%- include("layout-head") %>
+<section class="page-head"><p class="eyebrow">Exhibition</p><h1><%= ex.title %></h1><p class="muted"><%= ex.opens %> to <%= ex.closes %> · Curated by <%= ex.curator %> · <%= ex.rooms.join(", ") %></p><p class="lede"><%= ex.blurb %></p></section>
+<h2>Objects in this exhibition</h2><div class="grid"><% exhibitionArtifacts.forEach(function (a) { %><a class="card" href="/artifact/<%= a.id %>"><h3><%= a.title %></h3><p class="meta"><%= a.origin %> · <%= a.era %></p><p><%= a.description || a.note %></p></a><% }) %></div>
+<%- include("layout-tail") %>

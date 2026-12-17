@@ -1,14 +1,15 @@
 <%- include("layout-head") %>
 <article class="detail">
+  <p class="eyebrow"><%= artifact.inventory %> · <%= artifact.gallery %></p>
   <h1><%= artifact.title %></h1>
-  <p class="meta">Origin: <%= artifact.origin %> · Era: <%= artifact.era %> · Acquired: <%= artifact.acquired %></p>
-  <p class="note"><%= artifact.note %></p>
+  <p class="meta"><%= artifact.origin %> · <%= artifact.era %> · Acquired <%= artifact.acquired %></p>
+  <p class="lede"><%= artifact.description || artifact.note %></p>
+  <dl class="spec"><div><dt>Material</dt><dd><%= artifact.material %></dd></div><div><dt>Dimensions</dt><dd><%= artifact.dimensions %></dd></div><div><dt>Condition</dt><dd><%= artifact.condition %></dd></div><div><dt>Conservator</dt><dd><%= artifact.conservator %></dd></div><div><dt>Last conserved</dt><dd><%= artifact.lastConserved %></dd></div><div><dt>Credit</dt><dd><%= artifact.credit %></dd></div></dl>
+  <h2>Curatorial note</h2><p><%= artifact.note %></p>
+  <h2>Provenance</h2><p><%= artifact.provenance %></p>
+  <% if (exhibitions.length) { %><h2>Appears in</h2><ul><% exhibitions.forEach(function (e) { %><li><a href="/exhibition/<%= e.id %>"><%= e.title %></a></li><% }) %></ul><% } %>
   <h2>Loan history</h2>
-  <ul>
-    <% loans.filter(function (l) { return l.artifactId === artifact.id; }).forEach(function (l) { %>
-      <li><%= l.borrower %> — due <%= l.due %> <%= l.returned ? "(returned)" : "(out)" %></li>
-    <% }) %>
-  </ul>
-  <p><a href="/admin">Back to admin</a> · <a href="/">Collection</a></p>
+  <% const itemLoans = loans.filter(function (l) { return l.artifactId === artifact.id; }); %>
+  <% if (!itemLoans.length) { %><p class="muted">No loan records.</p><% } else { %><ul><% itemLoans.forEach(function (l) { %><li><%= l.borrower %> — due <%= l.due %> <%= l.returned ? "(returned)" : "(out)" %> · <%= l.conditionOut %></li><% }) %></ul><% } %>
 </article>
 <%- include("layout-tail") %>

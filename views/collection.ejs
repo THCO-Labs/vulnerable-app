@@ -1,0 +1,11 @@
+<%- include("layout-head") %>
+<section class="page-head"><p class="eyebrow">Catalogue browser</p><h1>Collection</h1><p>Filter the enriched catalogue by gallery, period, and conservation condition.</p></section>
+<form class="filterbar" method="get" action="/collection">
+  <label>Gallery <select name="gallery"><option value="">All galleries</option><% galleries.forEach(function (g) { %><option <%= filters.gallery === g ? "selected" : "" %>><%= g %></option><% }) %></select></label>
+  <label>Era <select name="era"><option value="">All eras</option><% eras.forEach(function (e) { %><option <%= filters.era === e ? "selected" : "" %>><%= e %></option><% }) %></select></label>
+  <label>Condition <select name="condition"><option value="">Any condition</option><% conditions.forEach(function (c) { %><option <%= filters.condition === c ? "selected" : "" %>><%= c %></option><% }) %></select></label>
+  <button type="submit">Apply</button><a class="button secondary" href="/collection">Reset</a>
+</form>
+<% if (!results.length) { %><div class="empty">No objects match those filters.</div><% } else { %>
+<div class="catalogue"><% results.forEach(function (a) { %><a class="catalogue-row" href="/artifact/<%= a.id %>"><strong><%= a.title %></strong><span><%= a.origin %> · <%= a.era %></span><span><%= a.inventory %></span><span><%= a.condition %></span><span><%= a.gallery %></span></a><% }) %></div>
+<% } %><%- include("layout-tail") %>
