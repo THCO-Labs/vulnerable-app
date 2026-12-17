@@ -1,0 +1,5 @@
+<%- include("layout-head") %>
+<section class="page-head"><p class="eyebrow">Visitor information</p><h1>Plan your visit</h1><p>Practical detail for testing navigation, content hierarchy and responsive layout.</p></section>
+<div class="panel-grid"><div class="panel"><h3>Hours</h3><p>Tuesday–Sunday, 10:00–18:00. Conservation Lab open Fridays 11:00–16:00.</p></div><div class="panel"><h3>Admission</h3><p>Free. Special exhibitions include ticketed family workshops and curator tours.</p></div><div class="panel"><h3>Accessibility</h3><p>Step-free access to every gallery; large-print labels at the desk; quiet hour 10:00–11:00.</p></div></div>
+<h2>Rooms</h2><table class="vuln"><tr><th>Gallery</th><th>Objects</th></tr><% galleryMap().forEach(function (g) { %><tr><td><%= g.gallery %></td><td><%= g.count %></td></tr><% }) %></table>
+<%- include("layout-tail") %>
