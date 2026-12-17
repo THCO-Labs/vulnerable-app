@@ -11,14 +11,15 @@
 <header class="topbar">
   <a class="brand" href="/">The Vulnerable Museum</a>
   <nav>
-    <a href="/">Collection</a>
-    <a href="/collection">Browse</a>
+    <a href="/">Home</a>
+    <a href="/collection">Collection</a>
     <a href="/exhibitions">Exhibitions</a>
-    <a href="/security">Security Lab</a>
+    <a href="/ledger">Loans</a>
+    <a href="/wishlist">Wishlist</a>
     <a href="/visit">Visit</a>
     <a href="/about">About</a>
     <form class="searchform" action="/search" method="get">
-      <input type="search" name="q" aria-label="Search artifacts" placeholder="Search artifacts…" value="<%= typeof query !== 'undefined' ? query : '' %>">
+      <input type="search" name="q" aria-label="Search artifacts" placeholder="Search the collection…" value="<%= typeof query !== 'undefined' ? query : '' %>">
       <button type="submit">Search</button>
     </form>
     <% if (typeof currentUser !== 'undefined' && currentUser) { %>
@@ -26,7 +27,7 @@
       <% if (typeof isAdmin !== 'undefined' && isAdmin) { %><a href="/admin">Admin</a><% } %>
       <a href="/logout">Sign out</a>
     <% } else { %>
-      <a href="/login">Sign in</a>
+      <a href="/login">Staff sign in</a>
     <% } %>
   </nav>
 </header>
