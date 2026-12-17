@@ -7,17 +7,21 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="topbar">
   <a class="brand" href="/">The Vulnerable Museum</a>
   <nav>
     <a href="/">Collection</a>
-    <a href="/wishlist">Wishlist</a>
-    <a href="/ledger">Ledger</a>
+    <a href="/collection">Browse</a>
+    <a href="/exhibitions">Exhibitions</a>
+    <a href="/security">Security Lab</a>
+    <a href="/visit">Visit</a>
+    <a href="/about">About</a>
     <form class="searchform" action="/search" method="get">
-      <input type="text" name="q" placeholder="Search artifacts…" value="<%= typeof query !== 'undefined' ? query : '' %>">
+      <input type="search" name="q" aria-label="Search artifacts" placeholder="Search artifacts…" value="<%= typeof query !== 'undefined' ? query : '' %>">
       <button type="submit">Search</button>
     </form>
-    <% if (currentUser) { %>
+    <% if (typeof currentUser !== 'undefined' && currentUser) { %>
       <span class="who"><%= currentUser.name %><% if (typeof isAdmin !== 'undefined' && isAdmin) { %> (admin)<% } %></span>
       <% if (typeof isAdmin !== 'undefined' && isAdmin) { %><a href="/admin">Admin</a><% } %>
       <a href="/logout">Sign out</a>
@@ -26,7 +30,7 @@
     <% } %>
   </nav>
 </header>
-<main>
+<main id="main">
 <% if (typeof flash !== 'undefined' && flash) { %>
   <div class="flash <%= flash.kind %>"><%= flash.text %></div>
 <% } %>
