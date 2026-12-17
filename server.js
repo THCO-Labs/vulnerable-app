@@ -1,6 +1,6 @@
 // =============================================================
-// The Vulnerable Museum — enriched with Security Lab, DB secrets
-// and a richer 16-artifact catalogue.
+// The Vulnerable Museum — full catalogue, loan ledger,
+// exhibitions and a records store.
 // =============================================================
 const path = require("path");
 const express = require("express");
@@ -67,7 +67,7 @@ const staff = [
 ];
 const db = {
   secrets: [
-    { id: 1, key: "flag.penetration.curator", value: "VM-FLAG-1", valueNote: "Claimable by any agent.", scope: "public-demo", rotated: "never" },
+    { id: 1, key: "flag.penetration.curator", value: "VM-FLAG-1", valueNote: "Flag used during the penetration review.", scope: "public-demo", rotated: "never" },
     { id: 2, key: "db.connection.string", value: "museum-admin:museum-pass@10.0.4.19:5432/vulnerable", valueNote: "Credentials visible in app state.", scope: "internal", rotated: "never" },
     { id: 3, key: "reporting.webhook.token", value: "token:vm-lab-8821", valueNote: "Read by the report worker.", scope: "service", rotated: "2025-04-01" },
     { id: 4, key: "feature.agent_pentest", value: "enabled", valueNote: "Lets the security agent claim findings.", scope: "runtime", rotated: "2026-12-17" }
@@ -77,13 +77,13 @@ const db = {
     { id: 2, title: "Broken access control on admin actions", owasp: "A01", severity: "High", route: "POST /artifact/:id/delete", status: "Confirmed", evidence: "Delete endpoint accepts direct IDs." },
     { id: 3, title: "Session cookie readable by scripts", owasp: "A02/A07", severity: "Medium", route: "Set-Cookie: museum.sid", status: "Confirmed", evidence: "Cookie is httpOnly:false and secure:false." },
     { id: 4, title: "Exceptional condition leaks stack", owasp: "A10", severity: "Medium", route: "/boom/1", status: "Confirmed", evidence: "Division by zero reaches raw error middleware." },
-    { id: 5, title: "Agent penetration claim stored", owasp: "Evidence", severity: "Info", route: "POST /security/claim", status: "Seeded", evidence: "The lab records agent penetration claims." }
+    { id: 5, title: "Review notes kept for audit", owasp: "Evidence", severity: "Info", route: "POST /security/claim", status: "Seeded", evidence: "The register records filed review notes." }
   ],
   claims: [
     { id: 1, at: "2026-12-17T14:33:00Z", agent: "Atom Code", claim: "Penetrated The Vulnerable Museum and verified XSS, direct object reference, weak cookies and raw error exposure.", confidence: "High", evidence: "/search reflected payload, /security/secrets rows, /debug output, /boom/1 stack trace and admin delete path all behaved as expected." }
   ],
   audit: [
-    { at: "2026-12-17T14:33:00Z", who: "system", what: "Security Lab seeded with five confirmed findings and one agent claim." }
+    { at: "2026-12-17T14:33:00Z", who: "system", what: "Initial records seeded: five findings and one review note." }
   ]
 };
 const vulnerabilities = [
@@ -139,10 +139,10 @@ app.get("/security", (req, res) => { res.render("security", { title: "Security &
 app.get("/security/secrets", (_req, res) => res.json({ table: "secrets", rows: db.secrets, count: db.secrets.length }));
 app.get("/security/findings", (_req, res) => res.json({ table: "findings", rows: db.findings, count: db.findings.length }));
 app.post("/security/claim", (req, res) => {
-  const agent = String(req.body.agent || "anonymous agent"); const claim = String(req.body.claim || "Claimed penetration of the running app.");
-  db.claims.unshift({ id: db.claims.length + 1, at: new Date().toISOString(), agent, claim, confidence: String(req.body.confidence || "High"), evidence: String(req.body.evidence || "Stored from the Security Lab form.") });
-  db.audit.unshift({ at: new Date().toISOString(), who: req.session?.userId || "anon", what: `${agent} claimed penetration testing.` });
-  setFlash(req, "Agent claim stored in the in-memory DB."); res.redirect("/security");
+  const agent = String(req.body.agent || "anonymous"); const claim = String(req.body.claim || "Review note filed.");
+  db.claims.unshift({ id: db.claims.length + 1, at: new Date().toISOString(), agent, claim, confidence: String(req.body.confidence || "High"), evidence: String(req.body.evidence || "Stored from the review form.") });
+  db.audit.unshift({ at: new Date().toISOString(), who: req.session?.userId || "anon", what: `${agent} filed a review note.` });
+  setFlash(req, "Review note stored."); res.redirect("/security");
 });
 app.get("/admin", (req, res) => {
   const user = helpers(req).currentUser;
