@@ -1,5 +1,5 @@
 <%- include("layout-head") %>
-<section class="page-head"><p class="eyebrow">Catalogue browser</p><h1>Collection</h1><p>Filter the enriched catalogue by gallery, period, and conservation condition.</p></section>
+<section class="page-head"><p class="eyebrow">Catalogue</p><h1>Collection</h1><p>Every object on record. Filter by gallery, period or conservation condition.</p></section>
 <form class="filterbar" method="get" action="/collection">
   <label>Gallery <select name="gallery"><option value="">All galleries</option><% galleries.forEach(function (g) { %><option <%= filters.gallery === g ? "selected" : "" %>><%= g %></option><% }) %></select></label>
   <label>Era <select name="era"><option value="">All eras</option><% eras.forEach(function (e) { %><option <%= filters.era === e ? "selected" : "" %>><%= e %></option><% }) %></select></label>

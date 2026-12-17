@@ -1,5 +1,5 @@
 <%- include("layout-head") %>
-<section class="page-head"><p class="eyebrow">Programme</p><h1>Exhibitions</h1><p>Three current and upcoming shows, each tied back to catalogue objects.</p></section>
+<section class="page-head"><p class="eyebrow">Programme</p><h1>Exhibitions</h1><p>What is on view now and what comes next, with the objects each show features.</p></section>
 <div class="exhibit-grid"><% exhibitions.forEach(function (e) { %><a class="exhibit-card" href="/exhibition/<%= e.id %>"><h2><%= e.title %></h2><p class="muted"><%= e.opens %> to <%= e.closes %> · Curated by <%= e.curator %></p><p><%= e.blurb %></p><span class="tag"><%= e.rooms.join(" · ") %></span></a><% }) %></div>
 <h2>Events</h2><table class="vuln"><tr><th>Date</th><th>Event</th><th>Place</th></tr><% events.forEach(function (e) { %><tr><td><%= e.date %> <%= e.time %></td><td><%= e.title %></td><td><%= e.place %></td></tr><% }) %></table>
 <%- include("layout-tail") %>

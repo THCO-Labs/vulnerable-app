@@ -1,5 +1,5 @@
 <%- include("layout-head") %>
-<section class="page-head"><p class="eyebrow">About</p><h1>The museum as a testing surface</h1><p>This app is a working collection manager and a deliberate vulnerability range. The public museum side is content-rich; the security side exposes secrets, findings and agent claims in an inspectable DB-like store.</p></section>
-<h2>Staff</h2><table class="vuln"><tr><th>Name</th><th>Role</th><th>Note</th></tr><% staff.forEach(function (s) { %><tr><td><%= s.name %></td><td><%= s.role %></td><td><%= s.note %></td></tr><% }) %></table>
-<h2>Security lab</h2><p>The Security Lab records confirmed OWASP findings and stores agent penetration claims. Use <code>/security/secrets</code> and <code>/security/findings</code> as JSON evidence endpoints.</p>
+<section class="page-head"><p class="eyebrow">About</p><h1>About the museum</h1><p>Founded in 1802 around the return of the Colchester Expedition, the museum keeps one of the region’s oldest public collections &mdash; seventeen catalogued objects and counting, six galleries, and a loan programme with institutions on three continents.</p></section>
+<h2>Our team</h2><table class="vuln"><tr><th>Name</th><th>Role</th><th>Note</th></tr><% staff.forEach(function (s) { %><tr><td><%= s.name %></td><td><%= s.role %></td><td><%= s.note %></td></tr><% }) %></table>
+<h2>Systems</h2><p>The catalogue, loans and records are managed through the museum’s own systems. Engineers reviewing the site will find stored configuration, open items and review notes under <a href="/security">Security &amp; Systems</a>.</p>
 <%- include("layout-tail") %>
