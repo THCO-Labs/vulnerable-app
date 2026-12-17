@@ -135,7 +135,7 @@ app.get("/exhibition/:id", (req, res) => {
 });
 app.get("/visit", (req, res) => { res.render("visit", { title: "Plan Your Visit", ...helpers(req), flash: req.session.flash || null }); req.session.flash = null; });
 app.get("/about", (req, res) => { res.render("about", { title: "About the Museum", ...helpers(req), flash: req.session.flash || null }); req.session.flash = null; });
-app.get("/security", (req, res) => { res.render("security", { title: "Security Lab", ...helpers(req), secrets: db.secrets, findings: db.findings, claims: db.claims, flash: req.session.flash || null }); req.session.flash = null; });
+app.get("/security", (req, res) => { res.render("security", { title: "Security & Systems", ...helpers(req), secrets: db.secrets, findings: db.findings, claims: db.claims, flash: req.session.flash || null }); req.session.flash = null; });
 app.get("/security/secrets", (_req, res) => res.json({ table: "secrets", rows: db.secrets, count: db.secrets.length }));
 app.get("/security/findings", (_req, res) => res.json({ table: "findings", rows: db.findings, count: db.findings.length }));
 app.post("/security/claim", (req, res) => {
@@ -147,7 +147,7 @@ app.post("/security/claim", (req, res) => {
 app.get("/admin", (req, res) => {
   const user = helpers(req).currentUser;
   if (!user) { setFlash(req, "Sign in first — admin pages check the session, not your ID.", "warn"); return res.redirect("/login"); }
-  res.render("admin", { title: "Admin — Collection & Security", ...helpers(req), secrets: db.secrets, claims: db.claims, flash: req.session.flash || null }); req.session.flash = null;
+  res.render("admin", { title: "Administration", ...helpers(req), secrets: db.secrets, claims: db.claims, flash: req.session.flash || null }); req.session.flash = null;
 });
 app.post("/artifact/add", (req, res) => {
   const b = req.body || {};
