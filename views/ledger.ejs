@@ -1,4 +1,49 @@
 <%- include("layout-head") %>
-<section class="page-head"><p class="eyebrow">Registrar’s office</p><h1>Loan Ledger</h1><p>Objects the museum lends out and takes in, with condition reports on departure and return.</p></section>
-<table class="vuln"><tr><th>#</th><th>Artifact</th><th>Borrower</th><th>Due</th><th>Status</th><th>Condition</th></tr><% loans.forEach(function (l) { const a = artifacts.find(function (x) { return x.id === l.artifactId; }); %><tr><td><%= l.id %></td><td><%= a ? a.title : "(deleted)" %></td><td><%= l.borrower %></td><td><%= l.due %></td><td><%= l.returned ? "Returned" : "Out" %></td><td><%= l.conditionOut %></td></tr><% }) %></table>
+<p class="eyebrow">Registrar’s Office</p>
+<h1>Institutional Loan Registry</h1>
+<p class="lede">Track active outgoing loans to partner museums and submit formal institutional borrowing requests.</p>
+
+<table class="data" style="margin-top:20px;">
+  <thead>
+    <tr><th>Ref</th><th>Artifact</th><th>Borrowing Institution</th><th>Due Date</th><th>Status</th><th>Condition Note</th></tr>
+  </thead>
+  <tbody>
+    <% loans.forEach(function (l) { %>
+      <tr>
+        <td>#<%= l.id %></td>
+        <td><a href="/artifact/<%= l.artifact_id %>" style="font-weight:600;color:var(--accent-dark);"><%= l.artifact_title || ('Artifact #' + l.artifact_id) %></a></td>
+        <td><%= l.borrower %></td>
+        <td><%= l.due_date %></td>
+        <td><span class="badge <%= l.status === 'returned' ? 'ok' : l.status === 'pending' ? 'warn' : '' %>"><%= l.status %></span></td>
+        <td><%= l.condition_note %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<div style="margin-top:32px;">
+  <h2>Submit an Institutional Loan Request</h2>
+  <form class="formpanel" action="/loans/request" method="post">
+    <label>Artifact requested
+      <select name="artifact_id" required>
+        <% artifacts.forEach(function (a) { %>
+          <option value="<%= a.id %>"><%= a.inventory %> — <%= a.title %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Borrowing institution
+      <input name="borrower" placeholder="e.g. Ashmolean Museum, Oxford" required>
+    </label>
+    <label>Registrar contact email
+      <input name="contact_email" type="email" placeholder="registrar@institution.org" value="<%= currentUser ? currentUser.email : '' %>" required>
+    </label>
+    <label>Requested return date
+      <input name="due_date" type="date" value="2027-06-30" required>
+    </label>
+    <label>Exhibition &amp; climate notes
+      <textarea name="condition_note" rows="3" placeholder="Gallery climate controls, exhibition dates, and transit plan…"></textarea>
+    </label>
+    <button type="submit" class="primary">Submit loan application</button>
+  </form>
+</div>
 <%- include("layout-tail") %>

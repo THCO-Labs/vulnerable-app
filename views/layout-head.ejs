@@ -3,33 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><%= title %> — The Vulnerable Museum</title>
+<title><%= title %> — Aurelia Museum of Antiquities</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="topbar">
-  <a class="brand" href="/">The Vulnerable Museum</a>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/collection">Collection</a>
-    <a href="/exhibitions">Exhibitions</a>
-    <a href="/ledger">Loans</a>
-    <a href="/wishlist">Wishlist</a>
-    <a href="/visit">Visit</a>
-    <a href="/about">About</a>
-    <form class="searchform" action="/search" method="get">
-      <input type="search" name="q" aria-label="Search artifacts" placeholder="Search the collection…" value="<%= typeof query !== 'undefined' ? query : '' %>">
-      <button type="submit">Search</button>
-    </form>
-    <% if (typeof currentUser !== 'undefined' && currentUser) { %>
-      <span class="who"><%= currentUser.name %><% if (typeof isAdmin !== 'undefined' && isAdmin) { %> (admin)<% } %></span>
-      <% if (typeof isAdmin !== 'undefined' && isAdmin) { %><a href="/admin">Admin</a><% } %>
-      <a href="/logout">Sign out</a>
-    <% } else { %>
-      <a href="/login">Staff sign in</a>
-    <% } %>
-  </nav>
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Aurelia Museum</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="/collection">Collection</a>
+      <a href="/exhibitions">Exhibitions</a>
+      <a href="/tickets">Tickets</a>
+      <a href="/ledger">Loans</a>
+      <a href="/wishlist">Acquisitions</a>
+      <a href="/visit">Visit</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="nav-right">
+      <form class="searchform" action="/search" method="get">
+        <input type="search" name="q" aria-label="Search collection" placeholder="Search artifacts…" value="<%= typeof query !== 'undefined' ? query : '' %>">
+        <button type="submit">Search</button>
+      </form>
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <a href="/account" style="font-size:13px;font-weight:500;"><%= currentUser.name %></a>
+        <% if (typeof isAdmin !== 'undefined' && isAdmin) { %><a href="/admin" class="badge">Curator</a><% } %>
+        <a href="/logout" style="font-size:13px;color:var(--muted);">Sign out</a>
+      <% } else { %>
+        <a href="/login" class="button secondary" style="padding:7px 14px;font-size:13px;">Sign in</a>
+      <% } %>
+    </div>
+  </div>
 </header>
 <main id="main">
 <% if (typeof flash !== 'undefined' && flash) { %>

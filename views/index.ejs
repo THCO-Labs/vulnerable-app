@@ -1,31 +1,67 @@
 <%- include("layout-head") %>
 <section class="hero">
-  <p class="eyebrow">Museum Row · Est. 1802</p>
-  <h1>The Vulnerable Museum</h1>
-  <p>Two centuries of travel, trade and conservation under one roof. Browse seventeen objects across six galleries, follow the loans that tie them to institutions abroad, and see what we are currently showing.</p>
-  <div class="actions"><a class="button" href="/collection">Browse the collection</a><a class="button secondary" href="/exhibitions">Current exhibitions</a></div>
+  <div>
+    <p class="eyebrow">Museum Row · Founded 1802</p>
+    <h1>Two centuries of world heritage and scholarship.</h1>
+    <p class="lede">Explore sixteen catalogued masterworks across twelve permanent galleries, reserve timed-entry gallery passes, or manage institutional research loans.</p>
+    <div class="actions">
+      <a class="button" href="/collection">Explore the collection</a>
+      <a class="button secondary" href="/tickets">Reserve timed tickets</a>
+      <a class="button secondary" href="/exhibitions">Current exhibitions</a>
+    </div>
+  </div>
   <div class="stats">
-    <div class="stat"><strong><%= stats.artifacts %></strong><span>objects on record</span></div>
-    <div class="stat"><strong><%= stats.exhibitions %></strong><span>exhibitions</span></div>
-    <div class="stat"><strong><%= stats.secrets %></strong><span>stored records</span></div>
-    <div class="stat"><strong><%= stats.findings %></strong><span>catalogue findings</span></div>
+    <div class="stat"><strong><%= stats.artifacts %></strong><span>catalogued artifacts</span></div>
+    <div class="stat"><strong><%= stats.exhibitions %></strong><span>active exhibitions</span></div>
+    <div class="stat"><strong><%= stats.loans %></strong><span>institutional loans</span></div>
+    <div class="stat"><strong>Tue–Sun</strong><span>10:00–18:00 · Free entry</span></div>
   </div>
 </section>
-<section>
-  <h2>From the collection</h2>
-  <% if (typeof results !== 'undefined' && results !== null && query) { %><p class="qecho">Results for “<%- query %>” <% if (where) { %>— <code><%- where %></code><% } %></p><% } %>
-  <div class="grid">
-    <% (results || artifacts).slice(0, 8).forEach(function (a) { %>
-      <a class="card" href="/artifact/<%= a.id %>"><h3><%= a.title %></h3><p class="meta"><%= a.origin %> · <%= a.era %> · <%= a.condition %></p><p><%= a.description || a.note %></p><span class="tag"><%= a.gallery %></span></a>
-    <% }) %>
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow">Permanent Galleries</p>
+    <h2><%= (typeof results !== 'undefined' && results !== null && query) ? 'Search results' : 'Highlights from the collection' %></h2>
   </div>
-</section>
-<section>
-  <h2>On view now</h2>
-  <div class="panel-grid">
-    <div class="panel"><h3>Visiting</h3><p>Tuesday–Sunday, 10:00–18:00. Admission is free; the Conservation Lab opens every Friday afternoon.</p><p><a href="/visit">Plan your visit →</a></p></div>
-    <div class="panel"><h3>Loan ledger</h3><p>Every object we lend and borrow is recorded publicly, with condition reports on departure and return.</p><p><a href="/ledger">See the ledger →</a></p></div>
-    <div class="panel"><h3>Acquisitions wishlist</h3><p>The curatorial team and visitors alike post objects they hope the museum will acquire next.</p><p><a href="/wishlist">Read the wishlist →</a></p></div>
+  <a class="button secondary" href="/collection">View all <%= stats.artifacts %> objects</a>
+</div>
+
+<% if (typeof results !== 'undefined' && results !== null && query) { %>
+  <p style="margin:0 0 18px;color:var(--ink-soft);">Showing <%= results.length %> result<%= results.length === 1 ? '' : 's' %> for “<%= query %>”.</p>
+<% } %>
+
+<div class="grid">
+  <% (results || artifacts).slice(0, 8).forEach(function (a) { %>
+    <a class="card" href="/artifact/<%= a.id %>">
+      <p class="meta"><%= a.inventory %> · <%= a.origin %> · <%= a.era %></p>
+      <h3><%= a.title %></h3>
+      <p><%= a.description || a.note %></p>
+      <span class="tag"><%= a.gallery %></span>
+    </a>
+  <% }) %>
+</div>
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow">Services &amp; Research</p>
+    <h2>Plan your visit or research fellowship</h2>
   </div>
-</section>
+</div>
+<div class="panel-grid">
+  <div class="panel">
+    <h3>Timed-entry admission</h3>
+    <p>General admission is free. Reserve a gallery slot online for immediate entry and special exhibition access.</p>
+    <p><a href="/tickets" style="color:var(--accent-dark);font-weight:600;">Book tickets →</a></p>
+  </div>
+  <div class="panel">
+    <h3>Institutional loan registry</h3>
+    <p>Partner museums and university collections can browse active outgoing loans and submit formal loan applications.</p>
+    <p><a href="/ledger" style="color:var(--accent-dark);font-weight:600;">Open loan registry →</a></p>
+  </div>
+  <div class="panel">
+    <h3>Reading room &amp; acquisitions</h3>
+    <p>Visiting fellows and members can request archival dossiers or recommend new acquisitions for curatorial review.</p>
+    <p><a href="/wishlist" style="color:var(--accent-dark);font-weight:600;">Visit acquisitions desk →</a></p>
+  </div>
+</div>
 <%- include("layout-tail") %>

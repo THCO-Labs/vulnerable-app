@@ -1,0 +1,31 @@
+<%- include("layout-head") %>
+<div style="max-width:480px;margin:20px auto;">
+  <p class="eyebrow">Research &amp; Membership</p>
+  <h1 style="font-size:32px;">Create a Member Account</h1>
+  <p class="lede" style="margin-bottom:20px;">Register to save exhibition passes, request institutional artifact loans, and access reading room dossiers.</p>
+  <% if (error) { %>
+    <div class="flash warn"><%= error %></div>
+  <% } %>
+  <form class="formpanel" action="/register" method="post">
+    <label>Full name
+      <input name="name" placeholder="e.g. Dr. Samuel Adeyemi" required>
+    </label>
+    <label>Institutional affiliation
+      <input name="affiliation" placeholder="e.g. University of Lagos Classics">
+    </label>
+    <label>Email address
+      <input name="email" type="email" placeholder="samuel@university.edu" required>
+    </label>
+    <label>Username
+      <input name="username" autocomplete="username" required>
+    </label>
+    <label>Password
+      <input name="password" type="password" autocomplete="new-password" required>
+    </label>
+    <button type="submit" class="primary">Create account</button>
+  </form>
+  <p style="margin-top:16px;font-size:14px;color:var(--muted);">
+    Already have an account? <a href="/login" style="color:var(--accent-dark);font-weight:600;">Sign in</a>.
+  </p>
+</div>
+<%- include("layout-tail") %>

@@ -1,0 +1,52 @@
+<%- include("layout-head") %>
+<p class="eyebrow">Member Workspace</p>
+<h1><%= currentUser.name %></h1>
+<p class="lede"><%= currentUser.title %> · <%= currentUser.affiliation %> · Role: <span class="badge"><%= currentUser.role %></span></p>
+
+<div class="two-col" style="margin-top:24px;">
+  <form class="formpanel" action="/account/profile" method="post">
+    <h3>Profile details</h3>
+    <label>Full name
+      <input name="name" value="<%= currentUser.name %>" required>
+    </label>
+    <label>Title
+      <input name="title" value="<%= currentUser.title %>">
+    </label>
+    <label>Affiliation
+      <input name="affiliation" value="<%= currentUser.affiliation %>">
+    </label>
+    <label>Email
+      <input name="email" type="email" value="<%= currentUser.email %>" required>
+    </label>
+    <button type="submit" class="primary">Save profile</button>
+  </form>
+
+  <div class="panel">
+    <h3>Your archival dossiers</h3>
+    <% if (!myRecords.length) { %>
+      <p style="font-size:14px;color:var(--muted);">No private dossiers assigned to your account yet.</p>
+    <% } else { %>
+      <% myRecords.forEach(function (rec) { %>
+        <div style="padding:12px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+            <strong><%= rec.title %></strong>
+            <span class="badge"><%= rec.classification %></span>
+          </div>
+          <p style="margin:6px 0 0;font-size:14px;"><%= rec.content %></p>
+        </div>
+      <% }) %>
+    <% } %>
+
+    <h3 style="margin-top:24px;">Your timed-entry passes</h3>
+    <% if (!myTickets.length) { %>
+      <p style="font-size:14px;color:var(--muted);">No tickets reserved yet. <a href="/tickets" style="color:var(--accent-dark);font-weight:600;">Reserve a pass →</a></p>
+    <% } else { %>
+      <% myTickets.forEach(function (t) { %>
+        <div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;">
+          <strong><%= t.code %></strong> · <%= t.exhibition %> · <%= t.visit_date %> (<%= t.time_slot %>)
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
+<%- include("layout-tail") %>

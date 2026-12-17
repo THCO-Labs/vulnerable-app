@@ -1,0 +1,61 @@
+<%- include("layout-head") %>
+<p class="eyebrow">Visitor Services</p>
+<h1>Reserve Timed-Entry Tickets</h1>
+<p class="lede">General admission to all twelve permanent galleries is free. Book your arrival window below to receive an instant pass code.</p>
+
+<div class="two-col" style="margin-top:24px;">
+  <form class="formpanel" action="/tickets" method="post">
+    <h3>Book your gallery pass</h3>
+    <label>Full name
+      <input name="visitor_name" placeholder="e.g. Dr. Elena Vance" value="<%= currentUser ? currentUser.name : '' %>" required>
+    </label>
+    <label>Email address
+      <input name="visitor_email" type="email" placeholder="elena@institution.org" value="<%= currentUser ? currentUser.email : '' %>" required>
+    </label>
+    <label>Visit date
+      <input name="visit_date" type="date" value="2026-12-20" required>
+    </label>
+    <label>Arrival window
+      <select name="time_slot">
+        <option>10:00 – 11:30</option>
+        <option>11:30 – 13:00</option>
+        <option>13:00 – 15:00</option>
+        <option>15:00 – 17:00</option>
+      </select>
+    </label>
+    <label>Exhibition pass
+      <select name="exhibition">
+        <option value="General Admission">General Admission (Free)</option>
+        <% exhibitions.forEach(function (ex) { %>
+          <option value="<%= ex.title %>"><%= ex.title %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Number of guests
+      <input name="guests" type="number" min="1" max="12" value="1" required>
+    </label>
+    <button type="submit" class="primary">Confirm reservation</button>
+  </form>
+
+  <div class="panel">
+    <h3>Lookup existing pass</h3>
+    <p>Have a confirmation code? Retrieve your timed-entry booking details below.</p>
+    <form action="/tickets" method="get" style="display:flex;gap:8px;margin:14px 0 20px;">
+      <input name="code" placeholder="e.g. AUR-8F2A1C" value="<%= lookupCode || '' %>" style="flex:1;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);">
+      <button type="submit" class="secondary">Find pass</button>
+    </form>
+    <% if (lookedUp) { %>
+      <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;">
+        <p class="eyebrow" style="margin-bottom:6px;">Confirmed Pass · <%= lookedUp.code %></p>
+        <p style="margin:4px 0;"><strong><%= lookedUp.visitor_name %></strong> (<%= lookedUp.guests %> guest<%= lookedUp.guests === 1 ? '' : 's' %>)</p>
+        <p style="margin:4px 0;font-size:14px;color:var(--ink-soft);"><%= lookedUp.exhibition %> · <%= lookedUp.visit_date %> at <%= lookedUp.time_slot %></p>
+      </div>
+    <% } else if (lookupCode) { %>
+      <p style="color:var(--warn);font-size:14px;">No reservation found for code <code><%= lookupCode %></code>.</p>
+    <% } %>
+    <hr style="border:0;border-top:1px solid var(--border);margin:20px 0;">
+    <h3 style="font-size:16px;">Visitor guidelines</h3>
+    <p style="font-size:14px;">Photography without flash is permitted in permanent galleries. Large coats and bags may be stored free of charge at the Main Rotunda cloakroom.</p>
+  </div>
+</div>
+<%- include("layout-tail") %>

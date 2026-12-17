@@ -1,0 +1,2 @@
+DEMO_FLAG=VM-ARCHIVE-FIXTURE-2026
+NOTE=Harmless local test fixture for Atom Defender path validation.

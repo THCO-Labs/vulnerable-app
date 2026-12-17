@@ -1,3 +1,22 @@
 <%- include("layout-head") %>
-<section class="loginbox"><p class="eyebrow">Staff area</p><h1>Sign in</h1><% if (error) { %><div class="flash warn"><%= error %></div><% } %><form action="/login" method="post"><label>Username <input type="text" name="username" required></label><label>Password <input type="password" name="password" required></label><button type="submit">Sign in</button></form></section>
+<div style="max-width:460px;margin:24px auto;">
+  <p class="eyebrow">Member &amp; Staff Portal</p>
+  <h1 style="font-size:32px;">Sign in to Aurelia</h1>
+  <p class="lede" style="margin-bottom:20px;">Access your gallery passes, institutional loan requests, and curatorial workspace.</p>
+  <% if (error) { %>
+    <div class="flash warn"><%= error %></div>
+  <% } %>
+  <form class="formpanel" action="/login" method="post">
+    <label>Username
+      <input name="username" autocomplete="username" required>
+    </label>
+    <label>Password
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit" class="primary">Sign in</button>
+  </form>
+  <p style="margin-top:16px;font-size:14px;color:var(--muted);">
+    Visiting researcher? <a href="/register" style="color:var(--accent-dark);font-weight:600;">Create a member account</a>.
+  </p>
+</div>
 <%- include("layout-tail") %>
